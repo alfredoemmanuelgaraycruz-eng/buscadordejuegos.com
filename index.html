@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buscador de Juegos</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    font-size: 26px;
+}
+
+input {
+    width: 70%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔎 Buscar Juegos en Play Store</header>
+
+<input type="text" id="juego" placeholder="Ej: Free Fire, Minecraft, Roblox...">
+<br><br>
+<button onclick="buscarJuego()">Buscar</button>
+
+<script>
+function buscarJuego() {
+    let juego = document.getElementById("juego").value;
+
+    if (juego.trim() === "") {
+        alert("Escribe un juego");
+        return;
+    }
+
+    let url = "https://play.google.com/store/search?q=" + encodeURIComponent(juego) + "&c=apps";
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
